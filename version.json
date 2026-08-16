@@ -1,0 +1,9 @@
+{
+  "version": "1.3.1",
+  "pck_url": "https://github.com/lukassixseven/zombie-survival-3d-releases/releases/download/v1.3.1/Zombie_Survival_3D.pck",
+  "notes": "Skin Zombie TNT 3D + Skin Survivant anim\u00e9 pour tous + R\u00e9seau Local LAN automatique + Pause Solo & Salon Multijoueur",
+  "changelog": "v1.3.1: Nouveaux skins 3D TNT & Survivants, LAN auto-discovery, Pause Solo.",
+  "windows_url": "https://github.com/lukassixseven/zombie-survival-3d-releases/releases/download/v1.3.1/Zombie_Survival_3D_Windows.zip",
+  "macos_url": "https://github.com/lukassixseven/zombie-survival-3d-releases/releases/download/v1.3.1/Zombie_Survival_3D_macOS.zip",
+  "linux_url": "https://github.com/lukassixseven/zombie-survival-3d-releases/releases/download/v1.3.1/Zombie_Survival_3D_Linux.zip"
+}

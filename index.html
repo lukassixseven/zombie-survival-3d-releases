@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zombie Survival 3D — Téléchargement (Windows, Mac, Linux)</title>
+    <style>
+        :root {
+            --bg-color: #0c0e14;
+            --card-bg: #141824;
+            --card-border: #242c42;
+            --primary: #00e676;
+            --primary-glow: rgba(0, 230, 118, 0.35);
+            --accent-blue: #00b0ff;
+            --accent-gold: #ffd600;
+            --text-color: #e2e8f0;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            background-image: radial-gradient(circle at 50% 10%, #1a233a 0%, #0c0e14 70%);
+        }
+
+        .container {
+            max-width: 1080px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 32px;
+        }
+
+        /* HEADER */
+        header {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .badge {
+            background: rgba(0, 230, 118, 0.12);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: clamp(32px, 6vw, 48px);
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #ffffff;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: clamp(15px, 2.5vw, 18px);
+            max-width: 680px;
+            line-height: 1.5;
+        }
+
+        /* PLATFORMS GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 24px;
+            width: 100%;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 20px;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: #3b82f6;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .card-icon {
+            font-size: 38px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-title h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .card-title span {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .card-body p {
+            color: #cbd5e1;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .instructions {
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 12px;
+            color: var(--text-muted);
+            border-left: 3px solid var(--primary);
+        }
+
+        .instructions strong {
+            color: #f1f5f9;
+        }
+
+        /* BUTTONS */
+        .btn-download {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 15px;
+            transition: background 0.2s ease, filter 0.2s ease;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-download:hover {
+            filter: brightness(1.15);
+        }
+
+        .btn-win {
+            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+        }
+
+        .btn-mac {
+            background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-linux {
+            background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);
+            color: #0f172a;
+            box-shadow: 0 4px 14px rgba(234, 179, 8, 0.3);
+        }
+
+        /* CROSSPLAY INFO SECTION */
+        .crossplay-card {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid #334155;
+            border-radius: 18px;
+            padding: 28px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .crossplay-card h3 {
+            font-size: 20px;
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .steps-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .step-item {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid #1e293b;
+        }
+
+        .step-num {
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+
+        .step-text {
+            font-size: 13px;
+            color: #cbd5e1;
+            line-height: 1.5;
+        }
+
+        footer {
+            margin-top: 20px;
+            color: var(--text-muted);
+            font-size: 13px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header>
+            <div class="badge">🟢 Version 1.3.1 • Multiplateforme & Cross-Play</div>
+            <h1>🧟 ZOMBIE SURVIVAL 3D</h1>
+            <p class="subtitle">Survivez aux hordes de zombies en Solo ou en Multijoueur Coop avec vos amis sur PC Windows, Mac ou Linux !</p>
+        </header>
+
+        <!-- DOWNLOAD CARDS -->
+        <div class="grid">
+            <!-- WINDOWS CARD -->
+            <div class="card">
+                <div>
+                    <div class="card-header">
+                        <div class="card-icon">🪟</div>
+                        <div class="card-title">
+                            <h2>Windows (PC)</h2>
+                            <span>Pour Windows 10 & 11 (64-bit)</span>
+                        </div>
+                    </div>
+                    <div class="card-body" style="margin-top: 16px;">
+                        <p>Version complète autonome pour ordinateurs sous Windows.</p>
+                        <div class="instructions" style="margin-top: 12px;">
+                            <strong>Instructions :</strong><br>
+                            1. Téléchargez le ZIP.<br>
+                            2. Faites Clic-Droit > <em>Extraire tout</em>.<br>
+                            3. Double-cliquez sur <strong>Zombie_Survival_3D.exe</strong> pour jouer !
+                        </div>
+                    </div>
+                </div>
+                <a href="https://gofile.io/d/UJIU3PJF" target="_blank" class="btn-download btn-win">
+                    ⬇️ Télécharger pour Windows (.zip)
+                </a>
+            </div>
+
+            <!-- MACOS CARD -->
+            <div class="card">
+                <div>
+                    <div class="card-header">
+                        <div class="card-icon">🍏</div>
+                        <div class="card-title">
+                            <h2>macOS (Apple)</h2>
+                            <span>Apple Silicon (M1/M2/M3/M4) & Intel</span>
+                        </div>
+                    </div>
+                    <div class="card-body" style="margin-top: 16px;">
+                        <p>Application optimisée pour MacBook, iMac et Mac mini.</p>
+                        <div class="instructions" style="margin-top: 12px;">
+                            <strong>Instructions :</strong><br>
+                            1. Téléchargez et décompressez le ZIP.<br>
+                            2. Double-cliquez sur <strong>Zombie Survival 3D.app</strong>.<br>
+                            <em>(Si macOS bloque l'ouverture : Clic-Droit > Ouvrir)</em>
+                        </div>
+                    </div>
+                </div>
+                <a href="https://gofile.io/d/NfsxgQ2J" target="_blank" class="btn-download btn-mac">
+                    ⬇️ Télécharger pour Mac (.zip)
+                </a>
+            </div>
+
+            <!-- LINUX CARD -->
+            <div class="card">
+                <div>
+                    <div class="card-header">
+                        <div class="card-icon">🐧</div>
+                        <div class="card-title">
+                            <h2>Linux & Steam Deck</h2>
+                            <span>Ubuntu, Debian, Arch, SteamOS</span>
+                        </div>
+                    </div>
+                    <div class="card-body" style="margin-top: 16px;">
+                        <p>Version native Linux x86_64 compatible Steam Deck.</p>
+                        <div class="instructions" style="margin-top: 12px;">
+                            <strong>Instructions :</strong><br>
+                            1. Téléchargez et extrayez le ZIP.<br>
+                            2. Lancez le script <strong>./LANCER_LE_JEU.sh</strong> ou directement l'exécutable <strong>./Zombie_Survival_3D.x86_64</strong> !
+                        </div>
+                    </div>
+                </div>
+                <a href="https://gofile.io/d/EYy8gL7R" target="_blank" class="btn-download btn-linux">
+                    ⬇️ Télécharger pour Linux (.zip)
+                </a>
+            </div>
+        </div>
+
+        <!-- MULTIPLAYER CROSSPLAY GUIDE -->
+        <div class="crossplay-card">
+            <h3>🌐 Comment Jouer Ensemble en Ligne (Cross-Play Universel)</h3>
+            <p style="color: #94a3b8; font-size: 14px;">Tous les joueurs peuvent jouer ensemble dans la même partie, qu'ils soient sur <strong>Windows</strong>, <strong>Mac</strong> ou <strong>Linux</strong> !</p>
+            <div class="steps-list">
+                <div class="step-item">
+                    <div class="step-num">1. Créer le Salon</div>
+                    <div class="step-text">L'hôte clique sur <em>Mode Multijoueur</em> puis <em>Héberger une partie</em> pour ouvrir son <strong>Salon d'attente</strong>.</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">2. Inviter vos Amis</div>
+                    <div class="step-text">L'hôte clique sur <em>Copier le code d'invitation</em> et l'envoie à ses amis sur Discord ou message.</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">3. Rejoindre le Salon</div>
+                    <div class="step-text">Les amis ouvrent le jeu, cliquent sur <em>Mode Multijoueur</em>, collent le code et cliquent sur <em>Rejoindre</em>.</div>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">4. Lancer la Survie</div>
+                    <div class="step-text">L'hôte choisit une Nouvelle Partie ou une Sauvegarde existante, puis clique sur <em>Lancer la partie pour tout le monde</em> !</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer>
+            Zombie Survival 3D • Moteur Godot 4.7 • Système de Mise à Jour Automatique Intégré
+        </footer>
+    </div>
+</body>
+</html>
